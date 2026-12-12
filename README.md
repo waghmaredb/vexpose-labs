@@ -19,6 +19,10 @@ The premise of the blog is simple: state the call a technology leader has to mak
 | [`ansible/`](./ansible) | [Your Ansible Playbook Says 'changed' Every Run. It's Lying.](https://vexpose.blog/) | Idempotency fixes and a CI gate that fails on a non-converging second run |
 | [`iac-guardrails/`](./iac-guardrails) | [Operating DNA, Not Templates](https://vexpose.blog/) | A paved-road module + OPA/Conftest policy that blocks non-compliant merges |
 | [`latency-benchmarking/`](./latency-benchmarking) | [Coordinated Omission: Why Your p99 Latency Is Lying](https://vexpose.blog/) | A closed-loop stall demo: naive vs schedule-corrected percentiles |
+| [`gpu-checkpoint-stall/`](./gpu-checkpoint-stall) | [GPU Idle at Every Save: The NVMe Checkpoint Stall](https://vexpose.blog/2026/10/27/gpu-idle-at-every-save-nvme-checkpoint-stall/) | A checkpoint-shaped `fio` job and a harness that times sync vs async vs `O_DIRECT` saves |
+| [`model-router/`](./model-router) | [The Model Router: A Reference Architecture for Cost-Aware LLM Routing](https://vexpose.blog/) | A deterministic policy gate: fallback ladder, per-tenant budget caps, task-specific quality floors |
+| [`tokens-per-second/`](./tokens-per-second) | [Tokens Per Second Is Not Throughput](https://vexpose.blog/) | A concurrency sweep with a knee finder and cost column, plus a mock server to see the shape with no GPU |
+| [`quantization/`](./quantization) | [Does Quantization Actually Cut Your Inference Bill?](https://vexpose.blog/) | Delivered cost per precision under load, and a quality gate that declares its own resolution |
 
 ## Principle
 

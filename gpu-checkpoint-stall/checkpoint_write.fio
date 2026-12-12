@@ -1,0 +1,45 @@
+; checkpoint_write.fio
+;
+; Companion to: GPU Idle at Every Save: The NVMe Checkpoint Stall
+;   https://vexpose.blog/2026/10/27/gpu-idle-at-every-save-nvme-checkpoint-stall/
+;
+; The spec sheet sells you small-random-read IOPS. A checkpoint is none of those
+; things: it is a large, sequential, fsync'd burst, often from every rank at once.
+; This job models THAT pattern, so the number you get is about your save path.
+;
+; Usage (CKPT_DIR must be on the filesystem your run actually checkpoints to):
+;
+;   CKPT_DIR=/mnt/ckpt CKPT_SIZE=20G RANKS=8 fio checkpoint_write.fio
+;
+; Read the results:
+;   * job 1 "write" bandwidth  -> seconds per checkpoint = CKPT_SIZE / bandwidth.
+;                                 That is how long a synchronous save holds the GPU.
+;   * job 1 "sync" latency     -> the fsync tail. p99 here is the cliff in your
+;                                 utilization graph.
+;   * job 2 vs job 1           -> how badly the device degrades when every rank
+;                                 saves at once.
+;
+; This writes CKPT_SIZE (job 1) plus RANKS x CKPT_SIZE (job 2) of data, then
+; deletes it. Check free space first, and do not point it at a path holding
+; real checkpoints.
+
+[global]
+directory=${CKPT_DIR}
+size=${CKPT_SIZE}
+rw=write
+bs=1M
+direct=1
+ioengine=psync
+fsync=1
+end_fsync=1
+unlink=1
+group_reporting=1
+
+; One rank saving alone: the best case for a synchronous checkpoint.
+[one-rank-saves]
+numjobs=1
+
+; Every rank saving at the same step boundary: what a distributed run really does.
+[all-ranks-save-at-once]
+stonewall
+numjobs=${RANKS}
