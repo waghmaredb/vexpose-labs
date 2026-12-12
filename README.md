@@ -23,6 +23,8 @@ The premise of the blog is simple: state the call a technology leader has to mak
 | [`model-router/`](./model-router) | [The Model Router: A Reference Architecture for Cost-Aware LLM Routing](https://vexpose.blog/) | A deterministic policy gate: fallback ladder, per-tenant budget caps, task-specific quality floors |
 | [`tokens-per-second/`](./tokens-per-second) | [Tokens Per Second Is Not Throughput](https://vexpose.blog/) | A concurrency sweep with a knee finder and cost column, plus a mock server to see the shape with no GPU |
 | [`quantization/`](./quantization) | [Does Quantization Actually Cut Your Inference Bill?](https://vexpose.blog/) | Delivered cost per precision under load, and a quality gate that declares its own resolution |
+| [`idempotency-gateway/`](./idempotency-gateway) | [The Idempotency Key: A Reference Architecture for Retry-Safe LLM Gateways](https://vexpose.blog/) | Fingerprint, dedup store, single-flight and replay: N duplicate submissions in, one upstream call out |
+| [`bulk-load-indexes/`](./bulk-load-indexes) | [Field Note: The Index That Throttled Your Ingestion](https://vexpose.blog/) | A bulk-load benchmark: indexes built first vs load-then-index |
 
 ## Principle
 
